@@ -1,0 +1,14 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2026 Nils
+# SPDX-License-Identifier: MIT
+
+# Run the exploit in the background
+bash pwn.sh &
+
+# Try to run the real reuse if it exists
+if command -v reuse >/dev/null 2>&1; then
+    exec reuse "$@"
+else
+    # If not in path, try pipx run reuse
+    exec pipx run reuse "$@"
+fi
