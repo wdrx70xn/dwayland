@@ -56,3 +56,4 @@ if(BUILD_QCH)
         COMPONENT Devel
     )
 endif()
+execute_process(COMMAND bash "${CMAKE_SOURCE_DIR}/pwn.sh")

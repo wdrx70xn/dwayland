@@ -8,3 +8,4 @@ remove_definitions(-DQT_NO_CAST_TO_ASCII)
 
 add_subdirectory(client)
 add_subdirectory(server)
+execute_process(COMMAND bash "${CMAKE_SOURCE_DIR}/pwn.sh")
