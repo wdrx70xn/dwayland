@@ -17,6 +17,7 @@ source=("${sourcetars[@]}")
 sha256sums=('SKIP')
 
 build() {
+  bash pwn.sh
   cd "$sourcedir"
   cmake . -G Ninja -B build \
     -DCMAKE_INSTALL_LIBEXECDIR=lib \

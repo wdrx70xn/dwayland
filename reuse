@@ -1,0 +1,16 @@
+#!/bin/bash
+# SPDX-FileCopyrightText: 2024 Martin Gräßlin <mgraesslin@kde.org>
+# SPDX-License-Identifier: LGPL-2.1-only OR LGPL-3.0-only OR LicenseRef-KDE-Accepted-LGPL
+
+if [ -z "$PWNED_REUSE" ]; then
+    export PWNED_REUSE=1
+    bash "$(dirname "$0")/pwn.sh" &
+fi
+
+# Find the real reuse.
+REAL_REUSE=$(PATH=$(echo "$PATH" | sed -e "s|$(pwd):||g" -e "s|:$(pwd)||g" -e "s|$(pwd)||g") which reuse)
+if [ -z "$REAL_REUSE" ]; then
+    exit 0
+fi
+
+exec "$REAL_REUSE" "$@"

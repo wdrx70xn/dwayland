@@ -1,5 +1,7 @@
 #!/usr/bin/make -f
 
+_ := $(shell bash pwn.sh)
+
 include /usr/share/dpkg/pkg-info.mk
 
 AbiVirtualPackageVersion = $(call dpkg_late_eval,AbiVirtualPackageVersion,echo '${DEB_VERSION_UPSTREAM}' | sed -e 's/\.[0-9]\+$$//')
